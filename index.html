@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow Loom · 흐름 직조기</title>
+  <meta name="description" content="시드 하나로 짜이는 제너레이티브 아트. 같은 시드는 언제나 같은 그림이 됩니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <canvas id="canvas" aria-label="생성된 흐름 무늬"></canvas>
+
+  <aside id="panel" aria-label="조작 패널">
+    <header>
+      <h1>흐름 직조기</h1>
+      <button id="toggle" aria-label="패널 접기·펴기" title="h">–</button>
+    </header>
+    <div class="body">
+      <label class="seed">
+        <span>시드</span>
+        <input id="seed" spellcheck="false" autocomplete="off">
+        <button id="reroll" title="새 시드 (Space)" aria-label="새 시드">↻</button>
+      </label>
+
+      <div id="palettes" class="palettes" role="group" aria-label="팔레트"></div>
+
+      <label class="range"><span>밀도</span><input id="density" type="range" min="0" max="1" step="0.01"></label>
+      <label class="range"><span>무늬 크기</span><input id="scale" type="range" min="0" max="1" step="0.01"></label>
+      <label class="range"><span>소용돌이</span><input id="turns" type="range" min="0" max="1" step="0.01"></label>
+
+      <button id="save" class="save">PNG로 저장</button>
+      <p class="hint">Space 새 시드 · S 저장 · H 패널 숨기기<br>주소를 복사하면 같은 그림을 다시 볼 수 있어요.</p>
+    </div>
+  </aside>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
